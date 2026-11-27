@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akhilesh K Gupta — Cloud DevOps Engineer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      scroll-behavior: smooth;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 48%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .glow-border {
+      position: relative;
+    }
+    .glow-border::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(56,189,248,0.55), rgba(139,92,246,0.45), rgba(16,185,129,0.55));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.3); }
+    }
+    .pulse-dot {
+      animation: pulse-dot 2s infinite;
+    }
+    @keyframes flow-dash {
+      to { stroke-dashoffset: -24; }
+    }
+    .flow-line {
+      stroke-dasharray: 6 6;
+      animation: flow-dash 1.1s linear infinite;
+    }
+    @keyframes float-slow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-slow {
+      animation: float-slow 5s ease-in-out infinite;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .arch-node {
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .arch-node:hover {
+      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.45));
+    }
+    @media print {
+      header, #terminal-section, #run-cicd-btn, #theme-toggle, #print-btn, footer { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#060A13] dark:text-slate-100 transition-colors duration-300 overflow-x-hidden">
+
+  <!-- Animated Ambient Background Canvas -->
+  <canvas id="bg-canvas" class="pointer-events-none fixed inset-0 z-0 opacity-45 dark:opacity-65"></canvas>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-medium text-white shadow-2xl">
+    <i data-lucide="check-circle-2" class="h-4 w-4"></i>
+    <span id="toast-msg">Copied to clipboard</span>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/80 backdrop-blur-xl dark:border-slate-800/80 dark:bg-[#060A13]/85">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+      <a href="#top" class="flex items-center gap-2.5 font-mono text-sm font-semibold tracking-tight">
+        <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 via-blue-600 to-violet-600 text-white shadow-md">AK</span>
+        <span class="hidden sm:inline">akhilesh.devops</span>
+      </a>
+      <nav class="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm font-medium">
+        <a href="#pipeline" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white">Pipeline</a>
+        <a href="#architecture" class="hidden md:inline-block rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white">Architecture</a>
+        <a href="#terminal-section" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white">Terminal</a>
+        <a href="#experience" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white">Experience</a>
+        <a href="#skills" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white">Skills</a>
+        <a href="#certs" class="hidden sm:inline-block rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white">Certs</a>
+        <button id="print-btn" type="button" title="Print or Save PDF" class="hidden sm:flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800/80 dark:text-cyan-300 dark:hover:bg-slate-700">
+          <i data-lucide="printer" class="h-4 w-4"></i>
+        </button>
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800/80 dark:text-amber-300 dark:hover:bg-slate-700">
+          <i id="theme-icon" data-lucide="sun" class="h-4 w-4"></i>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10 mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 space-y-16">
+
+    <!-- HERO SECTION -->
+    <section class="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white/90 p-6 shadow-xl backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/75 sm:p-10 glow-border">
+      <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-cyan-500/20 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-violet-500/20 blur-3xl"></div>
+
+      <div class="relative grid gap-8 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+              <span class="h-2 w-2 rounded-full bg-emerald-500 pulse-dot"></span>
+              Open to DevOps / Cloud Roles (3–6 Yrs)
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 font-mono text-[11px] font-medium text-cyan-700 dark:text-cyan-300">
+              <i data-lucide="shield" class="h-3 w-3"></i>
+              BFSI Enterprise Banking
+            </span>
+          </div>
+
+          <div class="space-y-2">
+            <h1 class="text-3xl font-black tracking-tight sm:text-5xl">
+              Hi, I'm <span class="gradient-text">Akhilesh K Gupta</span>
+            </h1>
+            <div class="flex items-center gap-2 font-mono text-sm sm:text-base font-semibold text-blue-600 dark:text-cyan-400">
+              <span class="text-slate-400">&gt;</span>
+              <span id="typed-role">Cloud DevOps Engineer</span>
+              <span class="inline-block h-4 w-2 animate-pulse bg-cyan-400"></span>
+            </div>
+          </div>
+
+          <p class="max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
+            4.5+ years building, automating, and troubleshooting production cloud infrastructure—progressing from <strong class="text-slate-900 dark:text-white">RHEL/Linux Administration</strong> to <strong class="text-slate-900 dark:text-white">AWS SysOps</strong> and <strong class="text-slate-900 dark:text-white">Kubernetes &amp; GitHub Actions CI/CD</strong>.
+          </p>
+
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <button type="button" id="copy-email-btn" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-cyan-500 to-emerald-500 px-4 py-2.5 text-sm font-semibold text-white shadow-lg hover:opacity-95 transition">
+              <i data-lucide="mail" class="h-4 w-4"></i>
+              guptasons3@gmail.com
+            </button>
+            <button type="button" id="copy-phone-btn" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-slate-100 px-4 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition">
+              <i data-lucide="phone" class="h-4 w-4 text-emerald-500"></i>
+              +91 7987470664
+            </button>
+            <a href="https://www.linkedin.com/in/akhileshkg1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-slate-100 px-4 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition">
+              <i data-lucide="linkedin" class="h-4 w-4 text-blue-500"></i>
+              LinkedIn
+            </a>
+            <span class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-600 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-400">
+              <i data-lucide="map-pin" class="h-4 w-4 text-rose-500"></i>
+              Indore, MP
+            </span>
+          </div>
+        </div>
+
+        <!-- Animated KPI Metrics Grid -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
+          <div class="float-slow rounded-2xl border border-cyan-500/30 bg-gradient-to-br from-cyan-500/10 to-blue-500/5 p-4 backdrop-blur-sm">
+            <div class="flex items-center justify-between text-cyan-600 dark:text-cyan-400">
+              <span class="font-mono text-xs font-semibold uppercase">Experience</span>
+              <i data-lucide="briefcase" class="h-4 w-4"></i>
+            </div>
+            <p class="mt-2 text-3xl font-black text-slate-900 dark:text-white"><span class="count-up" data-target="4.5" data-decimals="1">4.5</span>+ Yrs</p>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">TCS · Nov 2021 – Present</p>
+          </div>
+
+          <div class="float-slow rounded-2xl border border-violet-500/30 bg-gradient-to-br from-violet-500/10 to-fuchsia-500/5 p-4 backdrop-blur-sm" style="animation-delay: 0.4s;">
+            <div class="flex items-center justify-between text-violet-600 dark:text-violet-400">
+              <span class="font-mono text-xs font-semibold uppercase">Fleet Scale</span>
+              <i data-lucide="server" class="h-4 w-4"></i>
+            </div>
+            <p class="mt-2 text-3xl font-black text-slate-900 dark:text-white"><span class="count-up" data-target="50" data-decimals="0">50</span>+ Nodes</p>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">40+ RHEL/Linux &amp; 10+ Win</p>
+          </div>
+
+          <div class="float-slow rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 to-teal-500/5 p-4 backdrop-blur-sm" style="animation-delay: 0.8s;">
+            <div class="flex items-center justify-between text-emerald-600 dark:text-emerald-400">
+              <span class="font-mono text-xs font-semibold uppercase">Delivery</span>
+              <i data-lucide="git-branch" class="h-4 w-4"></i>
+            </div>
+            <p class="mt-2 text-2xl font-black text-slate-900 dark:text-white">SIT → Prod</p>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">GitHub Actions &amp; K8s</p>
+          </div>
+
+          <div class="float-slow rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-500/10 to-orange-500/5 p-4 backdrop-blur-sm" style="animation-delay: 1.2s;">
+            <div class="flex items-center justify-between text-amber-600 dark:text-amber-400">
+              <span class="font-mono text-xs font-semibold uppercase">Certified</span>
+              <i data-lucide="award" class="h-4 w-4"></i>
+            </div>
+            <p class="mt-2 text-3xl font-black text-slate-900 dark:text-white"><span class="count-up" data-target="5" data-decimals="0">5</span> Certs</p>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">AWS, Azure &amp; Claude</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE LIVE CI/CD PIPELINE -->
+    <section id="pipeline" class="reveal space-y-6">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Live CI/CD Simulation</span>
+          <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">End-to-End BFSI Delivery Pipeline</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="run-cicd-btn" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 px-3.5 py-2 text-xs font-semibold text-white shadow-md hover:opacity-95 transition">
+            <i data-lucide="play" class="h-3.5 w-3.5"></i>
+            Run Live CI/CD
+          </button>
+          <button type="button" id="toggle-cicd-btn" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 transition">
+            <i id="toggle-cicd-icon" data-lucide="pause" class="h-3.5 w-3.5"></i>
+            <span id="toggle-cicd-text">Pause Loop</span>
+          </button>
+          <span id="cicd-status-pill" class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 font-mono text-xs font-medium text-emerald-700 dark:text-emerald-300">
+            <span class="h-2 w-2 rounded-full bg-emerald-500 pulse-dot"></span>
+            <span id="cicd-status-text">SIT → UAT → Prod</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Progress Track -->
+      <div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+        <div id="cicd-progress" class="h-full w-1/5 rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-emerald-400 transition-all duration-500"></div>
+      </div>
+
+      <!-- Stage Selector Visual Cards -->
+      <div class="grid gap-3 sm:grid-cols-5" id="pipeline-stages">
+        <button type="button" data-stage="code" class="stage-btn group rounded-2xl border-2 border-cyan-500 bg-cyan-500/10 p-4 text-left transition">
+          <div class="flex items-center justify-between">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-500 text-white shadow"><i data-lucide="code-2" class="h-5 w-5"></i></span>
+            <span class="font-mono text-xs text-cyan-600 dark:text-cyan-400">01</span>
+          </div>
+          <h3 class="mt-3 font-bold text-slate-900 dark:text-white">Git &amp; Config</h3>
+          <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-400">GitHub · VS Code</p>
+        </button>
+
+        <button type="button" data-stage="ci" class="stage-btn group rounded-2xl border border-slate-200 bg-white p-4 text-left hover:border-blue-400 dark:border-slate-800 dark:bg-slate-900/70 transition">
+          <div class="flex items-center justify-between">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white shadow"><i data-lucide="workflow" class="h-5 w-5"></i></span>
+            <span class="font-mono text-xs text-slate-400">02</span>
+          </div>
+          <h3 class="mt-3 font-bold text-slate-900 dark:text-white">CI/CD &amp; Artifacts</h3>
+          <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-400">GH Actions · JFrog</p>
+        </button>
+
+        <button type="button" data-stage="iac" class="stage-btn group rounded-2xl border border-slate-200 bg-white p-4 text-left hover:border-violet-400 dark:border-slate-800 dark:bg-slate-900/70 transition">
+          <div class="flex items-center justify-between">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-600 text-white shadow"><i data-lucide="layers" class="h-5 w-5"></i></span>
+            <span class="font-mono text-xs text-slate-400">03</span>
+          </div>
+          <h3 class="mt-3 font-bold text-slate-900 dark:text-white">IaC &amp; AWS Cloud</h3>
+          <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-400">Terraform · VPC · IAM</p>
+        </button>
+
+        <button type="button" data-stage="k8s" class="stage-btn group rounded-2xl border border-slate-200 bg-white p-4 text-left hover:border-emerald-400 dark:border-slate-800 dark:bg-slate-900/70 transition">
+          <div class="flex items-center justify-between">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow"><i data-lucide="box" class="h-5 w-5"></i></span>
+            <span class="font-mono text-xs text-slate-400">04</span>
+          </div>
+          <h3 class="mt-3 font-bold text-slate-900 dark:text-white">Containers &amp; K8s</h3>
+          <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-400">Docker · kubectl</p>
+        </button>
+
+        <button type="button" data-stage="ops" class="stage-btn group rounded-2xl border border-slate-200 bg-white p-4 text-left hover:border-amber-400 dark:border-slate-800 dark:bg-slate-900/70 transition">
+          <div class="flex items-center justify-between">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500 text-white shadow"><i data-lucide="activity" class="h-5 w-5"></i></span>
+            <span class="font-mono text-xs text-slate-400">05</span>
+          </div>
+          <h3 class="mt-3 font-bold text-slate-900 dark:text-white">Observe &amp; Secure</h3>
+          <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-400">CloudWatch · Qualys</p>
+        </button>
+      </div>
+
+      <!-- Stage Detail Panel -->
+      <div id="stage-detail" class="rounded-2xl border border-slate-200 bg-white/95 p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/80"></div>
+
+      <!-- Live CI/CD Log Stream -->
+      <div class="rounded-2xl border border-slate-200 bg-slate-950 p-4 font-mono text-xs text-slate-200 shadow-lg dark:border-slate-800">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2 text-[11px] text-slate-400">
+          <span class="flex items-center gap-2">
+            <span class="h-2.5 w-2.5 rounded-full bg-rose-500"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+            github-actions-runner · main · sit-uat-prod.yml
+          </span>
+          <span id="cicd-step-badge" class="rounded bg-cyan-500/20 px-2 py-0.5 text-cyan-300">Stage 1/5</span>
+        </div>
+        <p id="cicd-log-line" class="mt-2.5 text-emerald-400">$ git push origin main → Validating app config &amp; property files in GitHub...</p>
+      </div>
+    </section>
+
+    <!-- CLOUD & KUBERNETES ARCHITECTURE + ALIGNED SKILLS -->
+    <section id="architecture" class="reveal space-y-6">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">Production Topology</span>
+          <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">AWS &amp; Kubernetes Architecture Aligned With Skills</h2>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-400">Click any node in the diagram or card on the right to inspect.</p>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-12 items-stretch">
+        <!-- Left 7 cols: Colourful Animated SVG Architecture Diagram -->
+        <div class="lg:col-span-7 rounded-2xl border border-slate-200 bg-white/95 p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/80 flex flex-col justify-between">
+          <svg viewBox="0 0 720 410" class="w-full h-auto" role="img" aria-label="AWS and Kubernetes Production Architecture Diagram">
+            <defs>
+              <linearGradient id="awsGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.18"/>
+                <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.08"/>
+              </linearGradient>
+              <linearGradient id="k8sGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.20"/>
+                <stop offset="100%" stop-color="#10b981" stop-opacity="0.10"/>
+              </linearGradient>
+            </defs>
+
+            <!-- AWS VPC Outer Frame -->
+            <rect x="18" y="88" width="684" height="240" rx="18" fill="url(#awsGrad)" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <text x="34" y="110" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#3b82f6">AWS VPC · Security Groups · NACLs · Terraform IaC</text>
+
+            <!-- Top Row -->
+            <g class="arch-node" data-arch="edge">
+              <rect x="34" y="16" width="140" height="52" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+              <text x="104" y="39" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">Users / Traffic</text>
+              <text x="104" y="55" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#38bdf8">HTTPS · ServiceNow</text>
+            </g>
+
+            <line x1="174" y1="42" x2="232" y2="42" stroke="#38bdf8" stroke-width="2" class="flow-line"/>
+
+            <g class="arch-node" data-arch="edge">
+              <rect x="232" y="16" width="160" height="52" rx="12" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5"/>
+              <text x="312" y="39" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">Route 53 + ALB/ELB</text>
+              <text x="312" y="55" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#a5b4fc">DNS · Health Checks</text>
+            </g>
+
+            <line x1="392" y1="42" x2="454" y2="42" stroke="#8b5cf6" stroke-width="2" class="flow-line"/>
+
+            <g class="arch-node" data-arch="cicd">
+              <rect x="454" y="16" width="232" height="52" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+              <text x="570" y="39" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">GitHub Actions + JFrog</text>
+              <text x="570" y="55" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#fbbf24">CI/CD · Docker · Rollbacks</text>
+            </g>
+
+            <!-- Flow down into Kubernetes -->
+            <line x1="312" y1="68" x2="312" y2="128" stroke="#38bdf8" stroke-width="2" class="flow-line"/>
+            <line x1="570" y1="68" x2="570" y2="128" stroke="#f59e0b" stroke-width="2" class="flow-line"/>
+
+            <!-- Kubernetes Cluster Box -->
+            <rect x="34" y="128" width="440" height="184" rx="14" fill="url(#k8sGrad)" stroke="#10b981" stroke-width="1.5"/>
+            <text x="50" y="150" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#10b981">Kubernetes Cluster · kubectl · Auto Scaling</text>
+
+            <g class="arch-node" data-arch="k8s">
+              <rect x="52" y="164" width="130" height="130" rx="12" fill="#0f172a" stroke="#06b6d4" stroke-width="1.5"/>
+              <text x="117" y="192" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">Service &amp; Ingress</text>
+              <text x="117" y="212" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#22d3ee">ClusterIP / ALB</text>
+              <text x="117" y="238" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#94a3b8">ConfigMap</text>
+              <text x="117" y="256" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#94a3b8">Secrets / IAM</text>
+            </g>
+
+            <line x1="182" y1="228" x2="216" y2="196" stroke="#10b981" stroke-width="2" class="flow-line"/>
+            <line x1="182" y1="228" x2="216" y2="262" stroke="#10b981" stroke-width="2" class="flow-line"/>
+
+            <g class="arch-node" data-arch="k8s">
+              <rect x="216" y="164" width="240" height="58" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+              <text x="336" y="189" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#ecfdf5">Pod Replicas (Docker + Nginx)</text>
+              <text x="336" y="207" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6ee7b7">Rolling Updates · Health Probes</text>
+            </g>
+
+            <g class="arch-node" data-arch="linux">
+              <rect x="216" y="236" width="240" height="58" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+              <text x="336" y="261" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">RHEL / Linux Worker Nodes</text>
+              <text x="336" y="279" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#94a3b8">systemd · LVM · Patching · SSM</text>
+            </g>
+
+            <g class="arch-node" data-arch="aws">
+              <rect x="496" y="128" width="190" height="84" rx="12" fill="#0f172a" stroke="#8b5cf6" stroke-width="1.5"/>
+              <text x="591" y="156" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">RDS · S3 · EBS</text>
+              <text x="591" y="176" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#c4b5fd">AWS Backup &amp; Snapshots</text>
+              <text x="591" y="194" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#94a3b8">Multi-AZ DR Ready</text>
+            </g>
+
+            <g class="arch-node" data-arch="sec">
+              <rect x="496" y="228" width="190" height="84" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+              <text x="591" y="256" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">Observe &amp; Secure</text>
+              <text x="591" y="276" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#fcd34d">CloudWatch · Sumo Logic</text>
+              <text x="591" y="294" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#fca5a5">Qualys Remediation</text>
+            </g>
+
+            <line x1="456" y1="193" x2="496" y2="170" stroke="#8b5cf6" stroke-width="2" class="flow-line"/>
+            <line x1="456" y1="265" x2="496" y2="270" stroke="#f59e0b" stroke-width="2" class="flow-line"/>
+
+            <!-- Bottom Legend -->
+            <rect x="18" y="344" width="684" height="52" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+            <text x="360" y="366" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">4.5+ Years Progression: Linux Admin (50+ Servers) → AWS SysOps (VPC/IAM/RDS) → Cloud DevOps (K8s + GH Actions)</text>
+            <text x="360" y="384" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#38bdf8">Automation: Python · Bash / Shell · Terraform · AWS SSM · ServiceNow Governance</text>
+          </svg>
+        </div>
+
+        <!-- Right 5 cols: Clickable Aligned Skill Layers -->
+        <div class="lg:col-span-5 flex flex-col justify-between gap-3" id="arch-cards">
+          <button type="button" data-arch="cicd" class="arch-card text-left rounded-2xl border-2 border-cyan-500/60 bg-cyan-500/10 p-4 transition">
+            <div class="flex items-center justify-between font-bold text-slate-900 dark:text-white">
+              <span class="flex items-center gap-2"><i data-lucide="workflow" class="h-4 w-4 text-cyan-500"></i>CI/CD &amp; Container Delivery</span>
+              <span class="font-mono text-[11px] text-cyan-500">ACTIVE</span>
+            </div>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">GitHub Actions, JFrog Artifactory, Docker, Kubernetes (<code>kubectl</code>), and ServiceNow rollbacks across SIT/UAT/Prod.</p>
+          </button>
+
+          <button type="button" data-arch="aws" class="arch-card text-left rounded-2xl border border-violet-500/25 bg-violet-500/5 p-4 hover:border-violet-400 transition">
+            <div class="flex items-center gap-2 font-bold text-slate-900 dark:text-white">
+              <i data-lucide="cloud" class="h-4 w-4 text-violet-500"></i>
+              AWS Cloud &amp; Terraform IaC
+            </div>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">EC2, VPC, Subnets, Security Groups, NACLs, IAM, ALB/ELB, Auto Scaling, Route 53, S3, EBS, RDS, and AWS Backup.</p>
+          </button>
+
+          <button type="button" data-arch="linux" class="arch-card text-left rounded-2xl border border-emerald-500/25 bg-emerald-500/5 p-4 hover:border-emerald-400 transition">
+            <div class="flex items-center gap-2 font-bold text-slate-900 dark:text-white">
+              <i data-lucide="terminal" class="h-4 w-4 text-emerald-500"></i>
+              Linux Fleet &amp; Scripting
+            </div>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">40+ RHEL/Linux &amp; 10+ Windows servers, <code>systemd</code>, LVM, monthly patching, Cron, Python, Bash, and AWS SSM.</p>
+          </button>
+
+          <button type="button" data-arch="sec" class="arch-card text-left rounded-2xl border border-amber-500/25 bg-amber-500/5 p-4 hover:border-amber-400 transition">
+            <div class="flex items-center gap-2 font-bold text-slate-900 dark:text-white">
+              <i data-lucide="shield-check" class="h-4 w-4 text-amber-500"></i>
+              Observability &amp; Security
+            </div>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">CloudWatch alarms, Sumo Logic log triage, Qualys vulnerability remediation, and AI-assisted ops (Copilot &amp; Claude).</p>
+          </button>
+
+          <div id="arch-inspector" class="rounded-xl bg-slate-100 p-3 text-xs text-slate-700 dark:bg-slate-950/70 dark:text-slate-300">
+            <strong class="text-cyan-600 dark:text-cyan-400">Layer Focus:</strong> Automated SIT/UAT/Prod deployments via GitHub Actions, JFrog Artifactory package validation, and <code>kubectl</code> pod monitoring &amp; rollbacks.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE DEVOPS TERMINAL FOR RECRUITERS -->
+    <section id="terminal-section" class="reveal space-y-5">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Interactive Sandbox</span>
+          <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Test My DevOps Terminal</h2>
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="term-chips">
+          <button type="button" data-cmd="whoami" class="term-chip rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-mono text-xs font-medium text-slate-700 hover:border-cyan-500 dark:border-slate-700 dark:bg-slate-800 dark:text-cyan-300">whoami</button>
+          <button type="button" data-cmd="kubectl get pods" class="term-chip rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-mono text-xs font-medium text-slate-700 hover:border-cyan-500 dark:border-slate-700 dark:bg-slate-800 dark:text-cyan-300">kubectl get pods</button>
+          <button type="button" data-cmd="aws-stack" class="term-chip rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-mono text-xs font-medium text-slate-700 hover:border-cyan-500 dark:border-slate-700 dark:bg-slate-800 dark:text-cyan-300">aws-stack</button>
+          <button type="button" data-cmd="certs" class="term-chip rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-mono text-xs font-medium text-slate-700 hover:border-cyan-500 dark:border-slate-700 dark:bg-slate-800 dark:text-cyan-300">certs</button>
+          <button type="button" data-cmd="clear" class="term-chip rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-mono text-xs font-medium text-slate-700 hover:border-rose-500 dark:border-slate-700 dark:bg-slate-800 dark:text-rose-300">clear</button>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-slate-300 bg-slate-950 p-5 font-mono text-xs text-slate-200 shadow-xl dark:border-slate-800">
+        <div class="mb-3 flex items-center gap-2 border-b border-slate-800 pb-2 text-[11px] text-slate-400">
+          <span class="h-2.5 w-2.5 rounded-full bg-rose-500"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+          <span>akhilesh@bfsi-prod-cluster:~ (Click a command above or type below and press Enter)</span>
+        </div>
+        <div id="term-output" class="max-h-56 space-y-2 overflow-y-auto pr-1 text-slate-300">
+          <p class="text-cyan-400">Welcome! Type <span class="text-amber-300">help</span> or click any command chip above to inspect Akhilesh's profile.</p>
+        </div>
+        <div class="mt-3 flex items-center gap-2 border-t border-slate-800 pt-3">
+          <span class="text-emerald-400 font-semibold">PS C:\akhilesh&gt;</span>
+          <input id="term-input" type="text" placeholder="Type whoami, kubectl get pods, aws-stack, certs, or help..." class="w-full bg-transparent text-xs text-white placeholder-slate-500 focus:outline-none" />
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE + CHART SECTION -->
+    <section id="experience" class="reveal space-y-6">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400">Career Progression</span>
+          <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Tata Consultancy Services · BFSI Domain</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="role-filters">
+          <button type="button" data-role="all" class="role-btn rounded-xl bg-violet-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm">All Roles (4.5+ Yrs)</button>
+          <button type="button" data-role="devops" class="role-btn rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">DevOps Engineer</button>
+          <button type="button" data-role="sysops" class="role-btn rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">AWS SysOps</button>
+          <button type="button" data-role="linux" class="role-btn rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">Linux Engineer</button>
+        </div>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-12">
+        <div id="experience-list" class="lg:col-span-7 space-y-4"></div>
+
+        <div class="lg:col-span-5 rounded-2xl border border-slate-200 bg-white/95 p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/80 flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">Skill Depth Across Core Domains</h3>
+              <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">4.5+ years across Linux, AWS SysOps, and DevOps.</p>
+            </div>
+            <button type="button" id="chart-type-btn" class="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-cyan-300">
+              Radar View
+            </button>
+          </div>
+          <div class="relative mt-4 h-72">
+            <canvas id="skillsChart"></canvas>
+          </div>
+          <div class="mt-4 rounded-xl bg-slate-100 p-3 text-xs text-slate-700 dark:bg-slate-800/70 dark:text-slate-300">
+            <strong class="text-slate-900 dark:text-white">AI-Assisted Engineering:</strong> Leveraged Microsoft Copilot &amp; Claude for scripting, config analysis, troubleshooting, and documentation.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLORFUL FILTERABLE TECH STACK WITH SEARCH -->
+    <section id="skills" class="reveal space-y-6">
+      <div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Tools &amp; Technologies</span>
+          <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Production Stack Matrix</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative">
+            <i data-lucide="search" class="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400"></i>
+            <input id="skill-search" type="text" placeholder="Search tool (e.g. Terraform)..." class="rounded-xl border border-slate-300 bg-white py-1.5 pl-8 pr-3 text-xs text-slate-800 placeholder-slate-400 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100" />
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="skill-filters">
+            <button type="button" data-cat="all" class="skill-btn rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white">All</button>
+            <button type="button" data-cat="cloud" class="skill-btn rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">Cloud &amp; Infra</button>
+            <button type="button" data-cat="containers" class="skill-btn rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">Containers &amp; IaC</button>
+            <button type="button" data-cat="cicd" class="skill-btn rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">CI/CD &amp; Git</button>
+            <button type="button" data-cat="linux" class="skill-btn rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">Linux &amp; Scripting</button>
+            <button type="button" data-cat="security" class="skill-btn rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">Monitoring &amp; Ops</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="skills-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <!-- CERTIFICATIONS & EDUCATION -->
+    <section id="certs" class="reveal grid gap-6 lg:grid-cols-12">
+      <div class="lg:col-span-8 rounded-2xl border border-slate-200 bg-white/95 p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/80">
+        <div class="flex items-center gap-2 text-amber-600 dark:text-amber-400">
+          <i data-lucide="award" class="h-5 w-5"></i>
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider">Verified Credentials</span>
+        </div>
+        <h2 class="mt-1 text-xl font-bold text-slate-900 dark:text-white">Certifications</h2>
+        <div class="mt-4 grid gap-3 sm:grid-cols-2">
+          <div class="flex items-start gap-3 rounded-xl border border-amber-500/25 bg-amber-500/5 p-3.5">
+            <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-500 text-white"><i data-lucide="cloud" class="h-4 w-4"></i></span>
+            <div>
+              <p class="text-sm font-semibold text-slate-900 dark:text-white">AWS Certified SysOps Engineer – Associate</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Amazon Web Services</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 rounded-xl border border-cyan-500/25 bg-cyan-500/5 p-3.5">
+            <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-cyan-600 text-white"><i data-lucide="sparkles" class="h-4 w-4"></i></span>
+            <div>
+              <p class="text-sm font-semibold text-slate-900 dark:text-white">AWS Certified AI Practitioner</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Amazon Web Services</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 rounded-xl border border-blue-500/25 bg-blue-500/5 p-3.5">
+            <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-white"><i data-lucide="shield-check" class="h-4 w-4"></i></span>
+            <div>
+              <p class="text-sm font-semibold text-slate-900 dark:text-white">AWS Certified Cloud Practitioner</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Amazon Web Services</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 rounded-xl border border-indigo-500/25 bg-indigo-500/5 p-3.5">
+            <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-white"><i data-lucide="globe" class="h-4 w-4"></i></span>
+            <div>
+              <p class="text-sm font-semibold text-slate-900 dark:text-white">Microsoft Azure Fundamentals (AZ-900)</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Microsoft</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 rounded-xl border border-violet-500/25 bg-violet-500/5 p-3.5 sm:col-span-2">
+            <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-600 text-white"><i data-lucide="bot" class="h-4 w-4"></i></span>
+            <div>
+              <p class="text-sm font-semibold text-slate-900 dark:text-white">Claude Developer Foundations Associate</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Anthropic</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 rounded-2xl border border-slate-200 bg-white/95 p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/80 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-2 text-emerald-600 dark:text-emerald-400">
+            <i data-lucide="graduation-cap" class="h-5 w-5"></i>
+            <span class="font-mono text-xs font-semibold uppercase tracking-wider">Education</span>
+          </div>
+          <h2 class="mt-1 text-xl font-bold text-slate-900 dark:text-white">Bachelor of Technology (B.Tech)</h2>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">NRI Institute of Information Science &amp; Technology, Bhopal</p>
+          <div class="mt-4 inline-flex items-center gap-2 rounded-xl bg-emerald-500/10 px-3.5 py-2 text-sm font-bold text-emerald-700 dark:text-emerald-300">
+            CGPA: 8.34
+          </div>
+        </div>
+        <div class="mt-6 border-t border-slate-200 pt-4 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+          Serving Enterprise Banking (BFSI) workloads with controlled ServiceNow change governance &amp; high-availability cloud operations.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="relative z-10 border-t border-slate-200 py-8 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+    Akhilesh K Gupta · Cloud DevOps Engineer · Indore, MP · Running on Nginx / Kubernetes
+  </footer>
+
+  <script>
+    const pipelineData = {
+      code: {
+        title: "01 · Version Control & Config Management",
+        color: "text-cyan-500",
+        badge: "Git · GitHub · VS Code",
+        summary: "Managing application configuration and property-file updates through version-controlled commits, pull requests, and change tracking.",
+        points: [
+          "Tracked environment-specific configs across SIT, UAT, and Production.",
+          "Validated configuration changes prior to automated CI/CD triggers.",
+          "Maintained clean audit trails aligned with ServiceNow change workflows."
+        ]
+      },
+      ci: {
+        title: "02 · CI/CD Automation & Artifact Governance",
+        color: "text-blue-500",
+        badge: "GitHub Actions · JFrog Artifactory",
+        summary: "Delivering repeatable application and database deployments through GitHub Actions workflows and JFrog Artifactory package validation.",
+        points: [
+          "Investigated and resolved deployment failures by analyzing GitHub Actions workflow logs.",
+          "Managed artifact uploads, version verification, and package coordination in JFrog Artifactory.",
+          "Coordinated fast rollback activities across SIT, UAT, and Production when needed."
+        ]
+      },
+      iac: {
+        title: "03 · Infrastructure as Code & AWS Networking",
+        color: "text-violet-500",
+        badge: "Terraform · VPC · IAM · ALB/ELB · Route 53",
+        summary: "Provisioning modular AWS infrastructure (EC2, S3, VPC, RDS) with Terraform integrated directly into GitHub Actions CI pipelines.",
+        points: [
+          "Designed custom VPCs, subnets, route tables, Security Groups, and NACLs for traffic segmentation.",
+          "Managed EC2/EBS lifecycle, AMI management, snapshots, and RDS upgrades.",
+          "Supported high availability with ALB/ELB, Auto Scaling, and AWS Backup DR drills."
+        ]
+      },
+      k8s: {
+        title: "04 · Container Orchestration & Kubernetes Ops",
+        color: "text-emerald-500",
+        badge: "Kubernetes · kubectl · Docker",
+        summary: "Operating containerized workloads with kubectl monitoring, restarts, status validation, log checks, and post-deployment verification.",
+        points: [
+          "Monitored Pod health, restarts, and rollout status across enterprise environments.",
+          "Inspected container logs and deployment status to isolate application vs. infra issues.",
+          "Performed post-deployment application URL and health validation."
+        ]
+      },
+      ops: {
+        title: "05 · Observability, Linux & Security Remediation",
+        color: "text-amber-500",
+        badge: "CloudWatch · Sumo Logic · Qualys · RHEL/Linux · SSM",
+        summary: "Proactive monitoring, automated patching across 50+ servers, and vulnerability remediation in regulated BFSI environments.",
+        points: [
+          "Built CloudWatch dashboards/alarms and analyzed logs in Sumo Logic for rapid root-cause triage.",
+          "Administered 40+ RHEL/Linux and 10+ Windows servers (LVM, systemd, cron, monthly patching).",
+          "Automated maintenance with Python & Bash alongside AWS SSM and remediated Qualys findings."
+        ]
+      }
+    };
+
+    const archInfo = {
+      cicd: "Layer Focus: Automated SIT/UAT/Prod deployments via GitHub Actions, JFrog Artifactory package validation, and kubectl pod monitoring & rollbacks.",
+      aws: "Layer Focus: Modular Terraform IaC managing AWS EC2, custom VPCs, Subnets, Security Groups, NACLs, IAM, ALB/ELB, Auto Scaling, Route 53, S3, EBS, RDS, and AWS Backup.",
+      linux: "Layer Focus: Administering 40+ RHEL/Linux and 10+ Windows servers—monthly patching cycles, systemd, LVM storage, cron, Python & Bash automation with AWS SSM.",
+      sec: "Layer Focus: Proactive CloudWatch alarms, Sumo Logic log analysis, Qualys vulnerability remediation, and ServiceNow change workflows.",
+      edge: "Layer Focus: Traffic routing through Route 53 DNS and ALB/ELB health checks with controlled ServiceNow release validation.",
+      k8s: "Layer Focus: Running containerized workloads on Kubernetes with Services, ConfigMaps, Secrets, kubectl diagnostics, and rolling updates."
+    };
+
+    const experienceData = [
+      {
+        id: "devops",
+        role: "DevOps Engineer",
+        period: "May 2025 – Present",
+        accent: "border-l-cyan-500",
+        badgeBg: "bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
+        tools: ["GitHub Actions", "Kubernetes (kubectl)", "JFrog Artifactory", "Terraform", "Git/GitHub", "ServiceNow"],
+        bullets: [
+          "Delivered application and database deployments across SIT, UAT, and Production through GitHub Actions, performing config updates, validation, and failure resolution.",
+          "Performed Kubernetes operations using kubectl, including pod monitoring, restarts, status validation, log checks, and post-deployment verification.",
+          "Investigated deployment failures via GitHub Actions workflow logs and coordinated rollback activities across environments.",
+          "Integrated Terraform-based infrastructure deployments into GitHub Actions CI pipelines and executed controlled deployments through ServiceNow change workflows."
+        ]
+      },
+      {
+        id: "sysops",
+        role: "AWS SysOps Engineer",
+        period: "May 2023 – Apr 2025",
+        accent: "border-l-violet-500",
+        badgeBg: "bg-violet-500/10 text-violet-700 dark:text-violet-300",
+        tools: ["AWS (EC2, VPC, S3, EBS, IAM, RDS)", "Terraform", "ALB/ELB & Auto Scaling", "CloudWatch", "Sumo Logic", "Python & Bash", "AWS SSM & Backup"],
+        bullets: [
+          "Managed, provisioned, and updated core AWS infrastructure (EC2, S3, VPC, RDS) using modular Terraform IaC.",
+          "Configured enterprise AWS networking (custom VPCs, subnets, route tables, Security Groups, NACLs) and IAM access controls.",
+          "Automated recurring server maintenance, patching, and log analysis using Python, Bash, and AWS Systems Manager (SSM).",
+          "Monitored infrastructure health via CloudWatch and Sumo Logic, supported ALB/Auto Scaling, and executed AWS Backup & AZ disaster recovery drills."
+        ]
+      },
+      {
+        id: "linux",
+        role: "Linux Engineer",
+        period: "Nov 2021 – Apr 2023",
+        accent: "border-l-emerald-500",
+        badgeBg: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+        tools: ["RHEL / Linux (40+)", "Windows Server (10+)", "systemd / systemctl", "LVM & Filesystems", "Shell Scripting & Cron", "Qualys", "ServiceNow"],
+        bullets: [
+          "Administered 40+ RHEL/Linux servers across BFSI environments, handling patching, package management, filesystems, and SSH.",
+          "Executed monthly patching cycles for 50+ servers (40+ Linux and 10+ Windows) including pre-patch and post-patch health checks.",
+          "Managed LVM logical volumes, filesystems, systemd services, and automated routine admin tasks via Shell scripting and cron.",
+          "Resolved security vulnerabilities identified in Qualys scans and executed planned infrastructure changes through ServiceNow."
+        ]
+      }
+    ];
+
+    const skillsData = [
+      { cat: "cloud", title: "Cloud & Infrastructure", color: "border-blue-500/30 bg-blue-500/5", icon: "cloud", iconColor: "text-blue-500", items: ["AWS EC2", "VPC & Subnets", "S3 & EBS", "IAM", "Security Groups & NACLs", "ALB / ELB", "Auto Scaling", "Route 53", "RDS", "AWS SSM", "AWS Backup", "GCP"] },
+      { cat: "containers", title: "Containers & IaC", color: "border-cyan-500/30 bg-cyan-500/5", icon: "box", iconColor: "text-cyan-500", items: ["Kubernetes", "kubectl", "Docker", "Terraform (Modular IaC)"] },
+      { cat: "cicd", title: "CI/CD, Git & Artifacts", color: "border-violet-500/30 bg-violet-500/5", icon: "git-branch", iconColor: "text-violet-500", items: ["GitHub Actions", "JFrog Artifactory", "Git", "GitHub", "SIT / UAT / Prod Rollbacks"] },
+      { cat: "linux", title: "Linux & Scripting", color: "border-emerald-500/30 bg-emerald-500/5", icon: "terminal", iconColor: "text-emerald-500", items: ["RHEL / Linux", "Windows Server", "Bash / Shell Scripting", "Python", "systemd / systemctl", "LVM & Filesystems", "Cron & Patching"] },
+      { cat: "security", title: "Monitoring & Security", color: "border-amber-500/30 bg-amber-500/5", icon: "shield-alert", iconColor: "text-amber-500", items: ["CloudWatch", "Sumo Logic", "Qualys", "Vulnerability Remediation"] },
+      { cat: "security", title: "Enterprise Tooling", color: "border-rose-500/30 bg-rose-500/5", icon: "wrench", iconColor: "text-rose-500", items: ["ServiceNow", "VS Code", "PuTTY", "WinSCP", "Copilot & Claude"] }
+    ];
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 2200);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label + " copied: " + text)).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast(label + " copied: " + text);
+    }
+
+    // Typing effect for Hero role
+    const roles = ["Cloud DevOps Engineer", "AWS SysOps Specialist", "Kubernetes & CI/CD Engineer", "RHEL / Linux Automation Engineer"];
+    let roleIdx = 0;
+    let charIdx = 0;
+    let deleting = false;
+    function typeLoop() {
+      const el = document.getElementById("typed-role");
+      const current = roles[roleIdx];
+      if (!deleting) {
+        charIdx++;
+        el.textContent = current.slice(0, charIdx);
+        if (charIdx === current.length) {
+          deleting = true;
+          setTimeout(typeLoop, 1800);
+          return;
+        }
+      } else {
+        charIdx--;
+        el.textContent = current.slice(0, charIdx);
+        if (charIdx === 0) {
+          deleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+        }
+      }
+      setTimeout(typeLoop, deleting ? 45 : 80);
+    }
+
+    // Pipeline Rendering & Auto-Loop
+    function renderPipelineStage(stageKey) {
+      const d = pipelineData[stageKey];
+      document.querySelectorAll(".stage-btn").forEach(btn => {
+        const active = btn.dataset.stage === stageKey;
+        btn.className = active
+          ? "stage-btn group rounded-2xl border-2 border-cyan-500 bg-cyan-500/10 p-4 text-left transition"
+          : "stage-btn group rounded-2xl border border-slate-200 bg-white p-4 text-left hover:border-slate-400 dark:border-slate-800 dark:bg-slate-900/70 transition";
+      });
+      document.getElementById("stage-detail").innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold ${d.color}">${d.title}</h3>
+          <span class="rounded-full bg-slate-100 px-3 py-1 font-mono text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">${d.badge}</span>
+        </div>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">${d.summary}</p>
+        <ul class="mt-4 grid gap-2 sm:grid-cols-3">
+          ${d.points.map(p => `<li class="rounded-xl bg-slate-50 p-3 text-xs leading-relaxed text-slate-700 dark:bg-slate-950/60 dark:text-slate-300">${p}</li>`).join("")}
+        </ul>
+      `;
+    }
+
+    const stageOrder = ["code", "ci", "iac", "k8s", "ops"];
+    const stageLogs = {
+      code: "$ git push origin main → Validating app config & property files in GitHub...",
+      ci: "$ gh workflow run deploy.yml → Building artifact & verifying version in JFrog Artifactory...",
+      iac: "$ terraform apply -auto-approve → Syncing AWS VPC, Security Groups, ALB & RDS...",
+      k8s: "$ kubectl rollout status deploy/web-app → 3/3 Pods Running & healthy across nodes...",
+      ops: "$ cloudwatch + sumologic → Health checks green, Qualys scan clean, ServiceNow CR closed ✓"
+    };
+    let currentStageIdx = 0;
+    let cicdTimer = null;
+    let cicdPaused = false;
+
+    function stepPipeline(idx) {
+      currentStageIdx = idx % stageOrder.length;
+      const key = stageOrder[currentStageIdx];
+      renderPipelineStage(key);
+      document.getElementById("cicd-step-badge").textContent = "Stage " + (currentStageIdx + 1) + "/5";
+      document.getElementById("cicd-log-line").textContent = stageLogs[key];
+      document.getElementById("cicd-progress").style.width = ((currentStageIdx + 1) * 20) + "%";
+    }
+
+    function startCicdLoop() {
+      if (cicdTimer) clearInterval(cicdTimer);
+      cicdTimer = setInterval(() => {
+        if (!cicdPaused) stepPipeline(currentStageIdx + 1);
+      }, 2500);
+    }
+
+    // Architecture Layer Inspector
+    function selectArchLayer(key) {
+      document.getElementById("arch-inspector").innerHTML = `<strong class="text-cyan-600 dark:text-cyan-400">Layer Focus:</strong> ${archInfo[key] || archInfo.cicd}`;
+      document.querySelectorAll(".arch-card").forEach(card => {
+        const active = card.dataset.arch === key;
+        if (active) {
+          card.classList.add("ring-2", "ring-cyan-500");
+        } else {
+          card.classList.remove("ring-2", "ring-cyan-500");
+        }
+      });
+    }
+
+    // Interactive Terminal
+    const termResponses = {
+      "help": "Available commands: whoami | kubectl get pods | aws-stack | certs | clear",
+      "whoami": "Akhilesh K Gupta · Cloud DevOps Engineer (4.5+ yrs, TCS BFSI) · Indore, MP · guptasons3@gmail.com",
+      "kubectl get pods": "NAME                       READY   STATUS    RESTARTS   AGE\nportfolio-web-7c9d-4vbdk   1/1     Running   0          4m\nportfolio-web-7c9d-jfqft   1/1     Running   0          4m\nportfolio-web-7c9d-tc6fj   1/1     Running   0          4m",
+      "aws-stack": "AWS Core: EC2, VPC, S3, EBS, IAM, Security Groups, NACLs, ALB/ELB, Auto Scaling, Route 53, RDS, CloudWatch, SSM, AWS Backup",
+      "certs": "1. AWS Certified SysOps Engineer - Associate\n2. AWS Certified AI Practitioner\n3. AWS Certified Cloud Practitioner\n4. Microsoft Azure Fundamentals (AZ-900)\n5. Claude Developer Foundations Associate"
+    };
+
+    function runTerminalCmd(raw) {
+      const cmd = raw.trim().toLowerCase();
+      const out = document.getElementById("term-output");
+      if (!cmd) return;
+      if (cmd === "clear") {
+        out.innerHTML = `<p class="text-cyan-400">Terminal cleared. Type <span class="text-amber-300">help</span> for commands.</p>`;
+        return;
+      }
+      const reply = termResponses[cmd] || `Command '${raw}' not found. Try: whoami, kubectl get pods, aws-stack, certs, or help`;
+      const block = document.createElement("div");
+      block.innerHTML = `<div class="text-emerald-400">PS C:\\akhilesh&gt; ${raw}</div><pre class="mt-1 whitespace-pre-wrap text-slate-300">${reply}</pre>`;
+      out.appendChild(block);
+      out.scrollTop = out.scrollHeight;
+    }
+
+    // Experience Rendering
+    function renderExperience(filterRole) {
+      document.querySelectorAll(".role-btn").forEach(btn => {
+        const active = btn.dataset.role === filterRole;
+        btn.className = active
+          ? "role-btn rounded-xl bg-violet-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm"
+          : "role-btn rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300";
+      });
+      const items = filterRole === "all" ? experienceData : experienceData.filter(e => e.id === filterRole);
+      document.getElementById("experience-list").innerHTML = items.map(item => `
+        <article class="rounded-2xl border border-slate-200 border-l-4 ${item.accent} bg-white/95 p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/80">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">${item.role}</h3>
+            <span class="rounded-full px-3 py-1 font-mono text-xs font-semibold ${item.badgeBg}">${item.period}</span>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            ${item.tools.map(t => `<span class="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">${t}</span>`).join("")}
+          </div>
+          <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+            ${item.bullets.map(b => `<li class="flex gap-2"><span class="text-cyan-500 font-bold">›</span><span>${b}</span></li>`).join("")}
+          </ul>
+        </article>
+      `).join("");
+    }
+
+    // Skills Matrix with Category + Search
+    let currentSkillCat = "all";
+    let currentSkillQuery = "";
+    function renderSkills(cat, query) {
+      currentSkillCat = cat;
+      currentSkillQuery = query;
+      document.querySelectorAll(".skill-btn").forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.className = active
+          ? "skill-btn rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white"
+          : "skill-btn rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300";
+      });
+      const q = query.trim().toLowerCase();
+      const filtered = skillsData
+        .filter(s => cat === "all" || s.cat === cat)
+        .map(s => ({
+          ...s,
+          items: q ? s.items.filter(i => i.toLowerCase().includes(q) || s.title.toLowerCase().includes(q)) : s.items
+        }))
+        .filter(s => s.items.length > 0);
+
+      const grid = document.getElementById("skills-grid");
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full rounded-2xl border border-slate-200 p-6 text-center text-sm text-slate-500 dark:border-slate-800">No tools matched "${query}". Try "AWS", "Kubernetes", or "Terraform".</div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map(group => `
+        <div class="rounded-2xl border ${group.color} p-5">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="${group.icon}" class="h-5 w-5 ${group.iconColor}"></i>
+            <h3 class="font-bold text-slate-900 dark:text-white">${group.title}</h3>
+          </div>
+          <div class="mt-3.5 flex flex-wrap gap-1.5">
+            ${group.items.map(i => `<span class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">${i}</span>`).join("")}
+          </div>
+        </div>
+      `).join("");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Chart.js (Bar / Radar toggle)
+    let chartInstance = null;
+    let chartMode = "bar";
+    function renderChart() {
+      const ctx = document.getElementById("skillsChart").getContext("2d");
+      const isDark = document.documentElement.classList.contains("dark");
+      const textColor = isDark ? "#cbd5e1" : "#334155";
+      const gridColor = isDark ? "rgba(148,163,184,0.16)" : "rgba(15,23,42,0.08)";
+      if (chartInstance) chartInstance.destroy();
+
+      const labels = ["Linux & Patching", "AWS Core & Net", "Terraform IaC", "GitHub Actions", "Kubernetes / Docker", "Monitoring & Sec"];
+      const values = [95, 92, 85, 88, 82, 88];
+
+      chartInstance = new Chart(ctx, {
+        type: chartMode,
+        data: {
+          labels,
+          datasets: [{
+            label: "Hands-On Depth",
+            data: values,
+            backgroundColor: chartMode === "bar"
+              ? ["#10b981", "#8b5cf6", "#6366f1", "#3b82f6", "#06b6d4", "#f59e0b"]
+              : "rgba(6, 182, 212, 0.25)",
+            borderColor: chartMode === "radar" ? "#06b6d4" : undefined,
+            borderWidth: chartMode === "radar" ? 2 : 0,
+            borderRadius: chartMode === "bar" ? 8 : 0,
+            barThickness: chartMode === "bar" ? 22 : undefined
+          }]
+        },
+        options: {
+          indexAxis: chartMode === "bar" ? "y" : undefined,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: chartMode === "bar" ? {
+            x: { max: 100, grid: { color: gridColor }, ticks: { color: textColor, font: { size: 11 } } },
+            y: { grid: { display: false }, ticks: { color: textColor, font: { size: 11, weight: "600" } } }
+          } : {
+            r: {
+              min: 0,
+              max: 100,
+              angleLines: { color: gridColor },
+              grid: { color: gridColor },
+              pointLabels: { color: textColor, font: { size: 10, weight: "600" } },
+              ticks: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    // Subtle animated node mesh background
+    let bgAnimId = null;
+    function initBgCanvas() {
+      const canvas = document.getElementById("bg-canvas");
+      const ctx = canvas.getContext("2d");
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener("resize", resize);
+      const pts = Array.from({ length: 28 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35
+      }));
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const isDark = document.documentElement.classList.contains("dark");
+        ctx.fillStyle = isDark ? "rgba(56, 189, 248, 0.35)" : "rgba(37, 99, 235, 0.2)";
+        ctx.strokeStyle = isDark ? "rgba(56, 189, 248, 0.10)" : "rgba(37, 99, 235, 0.07)";
+        pts.forEach((p, i) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+          if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+          for (let j = i + 1; j < pts.length; j++) {
+            const dx = p.x - pts[j].x;
+            const dy = p.y - pts[j].y;
+            if (dx * dx + dy * dy < 22000) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(pts[j].x, pts[j].y);
+              ctx.stroke();
+            }
+          }
+        });
+        bgAnimId = requestAnimationFrame(draw);
+      }
+      if (bgAnimId) cancelAnimationFrame(bgAnimId);
+      draw();
+    }
+
+    // Scroll reveal observer
+    function initReveal() {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) e.target.classList.add("visible");
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+    }
+
+    // Event listeners
+    document.getElementById("copy-email-btn").addEventListener("click", () => copyText("guptasons3@gmail.com", "Email"));
+    document.getElementById("copy-phone-btn").addEventListener("click", () => copyText("+91 7987470664", "Phone"));
+    document.getElementById("print-btn").addEventListener("click", () => window.print());
+
+    document.getElementById("pipeline-stages").addEventListener("click", (e) => {
+      const btn = e.target.closest(".stage-btn");
+      if (btn) stepPipeline(stageOrder.indexOf(btn.dataset.stage));
+    });
+
+    document.getElementById("run-cicd-btn").addEventListener("click", () => {
+      cicdPaused = false;
+      document.getElementById("toggle-cicd-text").textContent = "Pause Loop";
+      stepPipeline(0);
+      startCicdLoop();
+      showToast("Live CI/CD simulation restarted");
+    });
+
+    document.getElementById("toggle-cicd-btn").addEventListener("click", () => {
+      cicdPaused = !cicdPaused;
+      document.getElementById("toggle-cicd-text").textContent = cicdPaused ? "Resume Loop" : "Pause Loop";
+      document.getElementById("toggle-cicd-icon").setAttribute("data-lucide", cicdPaused ? "play" : "pause");
+      if (window.lucide) lucide.createIcons();
+    });
+
+    document.getElementById("arch-cards").addEventListener("click", (e) => {
+      const card = e.target.closest(".arch-card");
+      if (card) selectArchLayer(card.dataset.arch);
+    });
+
+    document.querySelectorAll(".arch-node").forEach(node => {
+      node.addEventListener("click", () => selectArchLayer(node.dataset.arch));
+    });
+
+    document.getElementById("term-chips").addEventListener("click", (e) => {
+      const chip = e.target.closest(".term-chip");
+      if (chip) runTerminalCmd(chip.dataset.cmd);
+    });
+
+    document.getElementById("term-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        runTerminalCmd(e.target.value);
+        e.target.value = "";
+      }
+    });
+
+    document.getElementById("role-filters").addEventListener("click", (e) => {
+      const btn = e.target.closest(".role-btn");
+      if (btn) renderExperience(btn.dataset.role);
+    });
+
+    document.getElementById("skill-filters").addEventListener("click", (e) => {
+      const btn = e.target.closest(".skill-btn");
+      if (btn) renderSkills(btn.dataset.cat, currentSkillQuery);
+    });
+
+    document.getElementById("skill-search").addEventListener("input", (e) => {
+      renderSkills(currentSkillCat, e.target.value);
+    });
+
+    document.getElementById("chart-type-btn").addEventListener("click", () => {
+      chartMode = chartMode === "bar" ? "radar" : "bar";
+      document.getElementById("chart-type-btn").textContent = chartMode === "bar" ? "Radar View" : "Bar View";
+      renderChart();
+    });
+
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      const html = document.documentElement;
+      html.classList.toggle("dark");
+      const isDark = html.classList.contains("dark");
+      document.getElementById("theme-icon").setAttribute("data-lucide", isDark ? "sun" : "moon");
+      if (window.lucide) lucide.createIcons();
+      renderChart();
+    });
+
+    // Init
+    typeLoop();
+    stepPipeline(0);
+    startCicdLoop();
+    renderExperience("all");
+    renderSkills("all", "");
+    renderChart();
+    initBgCanvas();
+    initReveal();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
